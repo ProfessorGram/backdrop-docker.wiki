@@ -149,37 +149,37 @@ Download the "Source code" .tar.gz file - NOT the .zip file (it is usually the l
 Run `md5 {filename}.tar.gz` or `md5sum {filename}.tar.gz` depending on your operating system.  Make a note of the generated md5 hash
 
 
-### Apache 2 (apache)
+### Apache 2 (apache) Files Location
 ```
 https://github.com/backdrop-ops/backdrop-docker/tree/1/apache/Dockerfile
 https://github.com/backdrop-ops/backdrop-docker/tree/1/apache/docker-entrypoint.sh
 ```
 
-#### apache Dockerfile
+#### apache `Dockerfile`
 The Dockerfile contains buildtime instructions needed by the `docker build` process.
 
 Update `1/apache/Dockerfile`:
 Update `ENV BACKDROP_VERSION` to the new release tag (point 1 above)
 Update `ENV BACKDROP_MD5` to the new md5 hash (point 2.2 above)
 
-#### apache docker-entrypoint.sh
+#### apache `docker-entrypoint.sh`
 The `docker-entrypoing.sh` file contains runtime instructions executed by Docker when the image is launched in a container.
 
-### FastCGI Process Manager (fpm)
+### FastCGI Process Manager (fpm) Files Location
 
 ```
 https://github.com/backdrop-ops/backdrop-docker/tree/1/fpm/Dockerfile
 https://github.com/backdrop-ops/backdrop-docker/tree/1/fpm/docker-entrypoint.sh
 ```
 
-#### fpm Dockerfile
+#### fpm `Dockerfile`
 The Dockerfile contains buildtime instructions needed by the `docker build` process.
 
 Update `1/fpm/Dockerfile`:
 Update `ENV BACKDROP_VERSION` to the new release tag (point 1 above)
 Update `ENV BACKDROP_MD5` to the new md5 hash (point 2.2 above)
 
-#### fpm docker-entrypoint.sh
+#### fpm `docker-entrypoint.sh`
 The `docker-entrypoing.sh` file contains runtime instructions executed by Docker when the image is launched in a container.
 
 #### README.md
