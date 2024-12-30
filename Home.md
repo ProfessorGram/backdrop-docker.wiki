@@ -123,6 +123,8 @@ TODO:
 
 ### 2. Assembly
 
+[This area needs validation]
+
 The **Backdrop CMS Project Docker Image Team** then assemble the assets related to the new release in the [Backdrop Docker](https://github.com/backdrop-ops/backdrop-docker) area.  
 
 This process may involve:  (A) Updating the README.md file; (B) Updating file(s) concerning the MAIN Backdrop Docker Official Image; (C) Updating file(s) concerning any ALTERNATE Backdrop Docker Official Image(s).
@@ -194,6 +196,8 @@ Make a note of the latest commit hash after the pull request has been merged.
 You will need it for updating the official docker-library (see next section)
 
 ### 3. Generation
+
+[This area needs work AND validation]
 
 Docker Library Repository Notification
 
