@@ -32,7 +32,7 @@ The files related to the MAIN Backdrop Docker Official Image reside [in an apach
 #### Docker `compose.yml` Runtime Configuration File for MAIN Image
 A `compose.yml` Docker runtime configuration file needed to be able to successfully "spin up" a Docker container containing an instance of the MAIN Backdrop Docker Official Image.
 
-#### Docker `compose.yml` Runtime Configuration File for ALTERNATE Image
+#### Docker `fpm-compose.yml` Runtime Configuration File for ALTERNATE Image
 A `fpm-compose.yml` Docker runtime configuration file needed to be able to successfully "spin up" a Docker container containing an instance of the ALTERNATE Backdrop Docker Official Image.
 **TODO:**
 
