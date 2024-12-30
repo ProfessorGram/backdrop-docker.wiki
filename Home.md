@@ -8,11 +8,11 @@ The Backdrop Docker Official Image(s) should be renewed whenever there is a new 
 
 A new release of Backdrop CMS occurs every six months.
 
-The Backdrop Docker Official Image(s) are produced in collaboration with [Docker Hub](https://hub.docker.com/_/backdrop), the organization that physically hosts the Backdrop Docker Official Images, and who generates the Docker tags that lead to those images.
+The Backdrop Docker Official Image(s) are produced in collaboration with [Docker Hub](https://hub.docker.com/_/backdrop), who **only** hosts the *target files* that represent the Backdrop Docker Official Images, along with the tags that lead to those images, and a landing page to join everything together with an explanatory README section.
 
-Only the source files needed to produce the Backdrop Docker Official Image(s) reside in the [Backdrop Docker GitHub Repository](https://github.com/backdrop-ops/backdrop-docker) area.  
+The [Backdrop Docker GitHub Repository](https://github.com/backdrop-ops/backdrop-docker) area **only** hosts the *source files* required for the image production process and the *source* README section that eventually ends up on the Docker Hub page.
 
-Two images are currently offered:
+Ultimately this distributed solution produces two Backdrop Docker Official  Images:
 
 - A MAIN image based on the Apache 2 (apache) web server
 - An ALTERNATE image based on the FastCGI Process Manager (fpm) web server.
