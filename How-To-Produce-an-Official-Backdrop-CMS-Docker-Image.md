@@ -1,5 +1,3 @@
-# How To Produce an Official Backdrop CMS Docker Image
-
 ## Intent
 
 This document describes how to produce the Backdrop Docker Official Image(s), which are offered to general public so they may quickly and easily "spin up" a Backdrop CMS instance in a Docker container for educational, operational or evaluative purposes.  
