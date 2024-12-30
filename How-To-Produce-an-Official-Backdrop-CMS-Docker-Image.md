@@ -121,25 +121,23 @@ TODO:
 ##### Press Release
 TODO:
 
-### 2. Production
+### 2. Assembly
 
-2. Assemble the assets related to the new release at [Backdrop Docker](https://github.com/backdrop-ops/backdrop-docker).  This process may involve:
+The **Backdrop CMS Project Docker Image Team** then assemble the assets related to the new release in the [Backdrop Docker](https://github.com/backdrop-ops/backdrop-docker) area.  
 
-    (A) Updating the README.md file;
-    (B) Updating files concerning the MAIN Backdrop Docker Official Image
-    (C) Updating files concerning any ALTERNATE Backdrop Docker Official Image(s)
+This process may involve:  (A) Updating the README.md file; (B) Updating file(s) concerning the MAIN Backdrop Docker Official Image; (C) Updating file(s) concerning any ALTERNATE Backdrop Docker Official Image(s).
 
-Currently, the following images are offered:
+Currently, the following Docker Backdrop Official Images are offered on DockerHub:
 
 * MAIN:  Apache 2 (apache)
 * ALTERNATE:  FastCGI Process Manager (fpm)
 
-The files related to these two offerings are located in:
+The source files related to these two offerings are located within the [Backdrop Docker](https://github.com/backdrop-ops/backdrop-docker) area, at:
 
 ### Apache 2 (apache)
 ```
-1/apache/Dockerfile
-1/apache/docker-entrypoint.sh
+https://github.com/backdrop-ops/backdrop-docker/tree/1/apache/Dockerfile
+https://github.com/backdrop-ops/backdrop-docker/tree/1/apache/docker-entrypoint.sh
 ```
 
 #### apache Dockerfile
@@ -151,8 +149,8 @@ The `docker-entrypoing.sh` file contains runtime instructions executed by Docker
 ### FastCGI Process Manager (fpm)
 
 ```
-1/fpm/Dockerfile
-1/fpm/docker-entrypoint.sh
+https://github.com/backdrop-ops/backdrop-docker/tree/1/fpm/Dockerfile
+https://github.com/backdrop-ops/backdrop-docker/tree/1/fpm/docker-entrypoint.sh
 ```
 
 #### fpm Dockerfile
@@ -161,16 +159,55 @@ The Dockerfile contains buildtime instructions needed by the `docker build` proc
 #### fpm docker-entrypoint.sh
 The `docker-entrypoing.sh` file contains runtime instructions executed by Docker when the image is launched in a container.
 
+==================
+Update the [Backdrop Docker Image](https://github.com/backdrop-ops/backdrop-docker)
+You will need 2 things:
 
-### Docker Library Repository Notification
+1. The release tag of the [latest stable Backdrop CMS version](https://github.com/backdrop/backdrop/releases/latest) (which is usually the same as the Backdrop version).
+
+2. The md5 hash of the [latest stable Backdrop CMS release](https://github.com/backdrop/backdrop/releases/latest):
+
+
+Download the "Source code" .tar.gz file - NOT the .zip file (it is usually the last item in the list of links bellow the "Assets" section).
+
+Run `md5 {filename}.tar.gz` or `md5sum {filename}.tar.gz` depending on your operating system.  Make a note of the generated md5 hash
+
+Update the 2 dockerfiles:
+
+Update `1/apache/Dockerfile`:
+Update `ENV BACKDROP_VERSION` to the new release tag (point 1 above)
+Update `ENV BACKDROP_MD5` to the new md5 hash (point 2.2 above)
+
+
+Update `1/fpm/Dockerfile`:
+Update `ENV BACKDROP_VERSION` to the new release tag (point 1 above)
+Update `ENV BACKDROP_MD5` to the new md5 hash (point 2.2 above)
+
+Update the README.md 
+Update the version numbers in the "Supported tags and respective Dockerfile links" section at the top
+Confirm the rest of the file is accurate
+
+Create a Pull Request with all of the changes listed above
+If Travis tests pass -- Merge the pull request.  
+Make a note of the latest commit hash after the pull request has been merged.  
+You will need it for updating the official docker-library (see next section)
+
+ORIGINAL END =============================================
+
+
+### 3. Generation
+
+
+[this entire section needs to be re-written]
+
+ORIGINAL BEGIN =============================================
+
+Docker Library Repository Notification
 
 3. Create a pull request at the [Docker library Repository](https://github.com/docker-library/official-images/blob/master/library/backdrop). 
 
-The people at **Docker Hub** people will use the information located at 
+The people at **Docker Hub** people will use the information located at [Backdrop Docker Image](https://github.com/backdrop-ops/backdrop-docker) to produce a landing page for us on DockerHub.com that includes the **tags** required by Docker to launch Backdrop CMS in a container.
 
-
-
-produce a landing page for us that includes the **tag** required by Docker to launch Backdrop CMS in a container.
 installers need to specify when launching Docker When the pull request is processed, the 
 - When the Docker Library pull request is merged, the image is created from the details at Backdrop Docker, and posted at Docker Hub.
 
@@ -181,36 +218,8 @@ installers need to specify when launching Docker When the pull request is proces
 
 1. Backdrop CMS images are hosted at [Docker Hub](https://hub.docker.com/_/backdrop)
 
-## Process
 
-### 1. Update the [Backdrop Docker Image](https://github.com/backdrop-ops/backdrop-docker)
-
-
-You will need 2 things:
-1. The release tag of the [latest stable Backdrop CMS version](https://github.com/backdrop/backdrop/releases/latest) (which is usually the same as the Backdrop version).
-
-2. The md5 hash of the [latest stable Backdrop CMS release](https://github.com/backdrop/backdrop/releases/latest):
-
-
-   - 2.1 Download the "Source code" .tar.gz file - NOT the .zip file (it is usually the last item in the list of links bellow the "Assets" section).
-   - 2.1 Run `md5 {filename}.tar.gz` or `md5sum {filename}.tar.gz` depending on your operating system
-   - 2.2 Make a note of the generated md5 hash
-
-* [ ] Update the 2 dockerfiles:
-  * [ ] Update `1/apache/Dockerfile`:
-    * [ ] Update `ENV BACKDROP_VERSION` to the new release tag (point 1 above)
-    * [ ] Update `ENV BACKDROP_MD5` to the new md5 hash (point 2.2 above)
-  * [ ] Update `1/fpm/Dockerfile`:
-    * [ ] Update `ENV BACKDROP_VERSION` to the new release tag (point 1 above)
-    * [ ] Update `ENV BACKDROP_MD5` to the new md5 hash (point 2.2 above)
-  * [ ] Update the README.md 
-    * [ ] Update the version numbers in the "Supported tags and respective Dockerfile links" section at the top
-  * [ ] Confirm the rest of the file is accurate
-* [ ] Create a Pull Request with all of the changes listed above
-  * [ ] If Travis tests pass -- Merge the pull request.  
-  * [ ] Make a note of the latest commit hash after the pull request has been merged.  You will need it for updating the official docker-library (see next section)
-
-### 2. Tell the Docker official images to build against the latest source
+Tell the Docker official images to build against the latest source
 
 * A PR needs to be submitted against the [official docker-images repo](https://github.com/docker-library/official-images/blob/master/library/backdrop)
 
@@ -237,6 +246,8 @@ In order to help the Docker Library maintainers review and merge the PR, make su
 
 Once the pull request is submitted, it will run through automated code testing.  If the code passes automated review, the pull request will be reviewed by the code owners.  Any issues with the pull request will need to be resolved.  When the pull request is approved, you will get notification, and the new image will be become available.  
 
+ORIGINAL END =============================================
+
 ### 5. Testing
 
 The next step is to confirm that the image(s) are working as intended.
@@ -248,8 +259,6 @@ cd backdrop-apache-test
 ```
 
 In `backdrop-apache-test`, create a `compose.yml` file containing the following:
-
-
 
 ```
 services:
@@ -271,15 +280,15 @@ services:
       MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
 ```
 
-Once everything is ready, test the image using Docker:
+Once everything is ready, test the image using Docker via the following command:
 
 ```
 docker compose up
 ```
 
-Monitor the startup messages for any errors. There will be a LOT of messages.
+There will be a LOT of messages.
 
-After a while (about 1 or two minutes, typically) the messages will slow down and a test connection to the Backdrop CMS instance in the container can be attempted with a web browser.
+Monitor the startup messages for any errors.  Usually, after a while (1 or two minutes) the pace of messages will slow down.  At that point, a test connection can be attempted.
 
 The Backdrop CMS instance should be available at:
 
@@ -297,9 +306,7 @@ Where `{ip-address}` if the machine hosting docker has a different IP Address th
 
 ### 6. Confirmation
 
-With testing successfully completed, internal and external notifications can be sent out.
-
-
+If testing is successfully completed, internal and external notifications can be sent out.
 
 #### Internal Messaging
 
