@@ -8,7 +8,9 @@ The Backdrop Docker Official Image(s) should be renewed whenever there is a new 
 
 A new release of Backdrop CMS occurs every six months.
 
-The Backdrop Docker Official Image(s) are produced in collaboration with [Docker Hub](https://hub.docker.com/_/backdrop), the organization that actual hosts the Backdrop Docker Official Images.  Only the source files needed to produce the Backdrop Docker Official Image(s) reside in the [Backdrop Docker GitHub Repository](https://github.com/backdrop-ops/backdrop-docker) area.  
+The Backdrop Docker Official Image(s) are produced in collaboration with [Docker Hub](https://hub.docker.com/_/backdrop), the organization that physically hosts the Backdrop Docker Official Images, and who generates the Docker tags that lead to those images.
+
+Only the source files needed to produce the Backdrop Docker Official Image(s) reside in the [Backdrop Docker GitHub Repository](https://github.com/backdrop-ops/backdrop-docker) area.  
 
 Two images are currently offered:
 
