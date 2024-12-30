@@ -134,6 +134,19 @@ Currently, the following Docker Backdrop Official Images are offered on DockerHu
 
 The source files related to these two offerings are located within the [Backdrop Docker](https://github.com/backdrop-ops/backdrop-docker) area, at:
 
+Update the [Backdrop Docker Image](https://github.com/backdrop-ops/backdrop-docker)
+You will need 2 things:
+
+1. The release tag of the [latest stable Backdrop CMS version](https://github.com/backdrop/backdrop/releases/latest) (which is usually the same as the Backdrop version).
+
+2. The md5 hash of the [latest stable Backdrop CMS release](https://github.com/backdrop/backdrop/releases/latest):
+
+
+Download the "Source code" .tar.gz file - NOT the .zip file (it is usually the last item in the list of links bellow the "Assets" section).
+
+Run `md5 {filename}.tar.gz` or `md5sum {filename}.tar.gz` depending on your operating system.  Make a note of the generated md5 hash
+
+
 ### Apache 2 (apache)
 ```
 https://github.com/backdrop-ops/backdrop-docker/tree/1/apache/Dockerfile
@@ -142,6 +155,10 @@ https://github.com/backdrop-ops/backdrop-docker/tree/1/apache/docker-entrypoint.
 
 #### apache Dockerfile
 The Dockerfile contains buildtime instructions needed by the `docker build` process.
+
+Update `1/apache/Dockerfile`:
+Update `ENV BACKDROP_VERSION` to the new release tag (point 1 above)
+Update `ENV BACKDROP_MD5` to the new md5 hash (point 2.2 above)
 
 #### apache docker-entrypoint.sh
 The `docker-entrypoing.sh` file contains runtime instructions executed by Docker when the image is launched in a container.
@@ -156,44 +173,25 @@ https://github.com/backdrop-ops/backdrop-docker/tree/1/fpm/docker-entrypoint.sh
 #### fpm Dockerfile
 The Dockerfile contains buildtime instructions needed by the `docker build` process.
 
-#### fpm docker-entrypoint.sh
-The `docker-entrypoing.sh` file contains runtime instructions executed by Docker when the image is launched in a container.
-
-==================
-Update the [Backdrop Docker Image](https://github.com/backdrop-ops/backdrop-docker)
-You will need 2 things:
-
-1. The release tag of the [latest stable Backdrop CMS version](https://github.com/backdrop/backdrop/releases/latest) (which is usually the same as the Backdrop version).
-
-2. The md5 hash of the [latest stable Backdrop CMS release](https://github.com/backdrop/backdrop/releases/latest):
-
-
-Download the "Source code" .tar.gz file - NOT the .zip file (it is usually the last item in the list of links bellow the "Assets" section).
-
-Run `md5 {filename}.tar.gz` or `md5sum {filename}.tar.gz` depending on your operating system.  Make a note of the generated md5 hash
-
-Update the 2 dockerfiles:
-
-Update `1/apache/Dockerfile`:
-Update `ENV BACKDROP_VERSION` to the new release tag (point 1 above)
-Update `ENV BACKDROP_MD5` to the new md5 hash (point 2.2 above)
-
-
 Update `1/fpm/Dockerfile`:
 Update `ENV BACKDROP_VERSION` to the new release tag (point 1 above)
 Update `ENV BACKDROP_MD5` to the new md5 hash (point 2.2 above)
 
+#### fpm docker-entrypoint.sh
+The `docker-entrypoing.sh` file contains runtime instructions executed by Docker when the image is launched in a container.
+
+#### README.md
 Update the README.md 
 Update the version numbers in the "Supported tags and respective Dockerfile links" section at the top
 Confirm the rest of the file is accurate
 
+#### Travis Tests
 Create a Pull Request with all of the changes listed above
 If Travis tests pass -- Merge the pull request.  
+
+#### Commit Hash
 Make a note of the latest commit hash after the pull request has been merged.  
 You will need it for updating the official docker-library (see next section)
-
-ORIGINAL END =============================================
-
 
 ### 3. Generation
 
