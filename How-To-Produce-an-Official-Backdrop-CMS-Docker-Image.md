@@ -9,9 +9,7 @@ Currently, two images are being produced:
 - A MAIN image that incorporates the Apache 2 (apache) web server
 - An ALTERNATE that incorporates the FastCGI Process Manager (fpm).
 
-The Backdrop Docker Official Image(s) are produced in collaboration with [Docker Hub](https://hub.docker.com/_/backdrop), where they are being physically hosted.  Only the source files needed to produce the Backdrop Docker Official Image(s) are hosted in the [Backdrop Docker GitHub Repository](https://github.com/backdrop-ops/backdrop-docker).
-
-The Backdrop Docker Official Image(s) should be renewed whenever there is a new release of Backdrop CMS, which typically occurs every six months.
+The Backdrop Docker Official Image(s) are produced in collaboration with [Docker Hub](https://hub.docker.com/_/backdrop), why physically hosts the image(s).  Note that only the source files needed to produce the Backdrop Docker Official Image(s) are hosted in the [Backdrop Docker GitHub Repository](https://github.com/backdrop-ops/backdrop-docker).  The Backdrop Docker Official Image(s) should be renewed whenever there is a new release of Backdrop CMS, which typically occurs every six months.
 
 ## High Level Overview
 
