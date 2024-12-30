@@ -243,7 +243,7 @@ In order to help the Docker Library maintainers review and merge the PR, make su
 
 Once the pull request is submitted, it will run through automated code testing.  If the code passes automated review, the pull request will be reviewed by the code owners.  Any issues with the pull request will need to be resolved.  When the pull request is approved, you will get notification, and the new image will be become available.  
 
-#### 5. Testing
+### 5. Testing
 
 The next step is to confirm that the image(s) are working as intended.
 
