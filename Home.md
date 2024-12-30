@@ -29,8 +29,12 @@ The files related to the MAIN Backdrop Docker Official Image reside [in an apach
 #### Source Docker Production Files for ALTERNATE FastCGI Process Manager (fpm) Image
 The files related to the MAIN Backdrop Docker Official Image reside [in an apache-specific subdirectory of Backdrop Docker](https://github.com/backdrop-ops/backdrop-docker/tree/master/1/fpm)
 
-#### Docker `compose.yml` Runtime Configuration File for MAIN Apache 2 (apache) Image
-A `docker` specific file needed to be able to successfully "spin up" a Docker container containing an instance of the MAIN Backdrop Docker Official Image.
+#### Docker `compose.yml` Runtime Configuration File for MAIN Image
+A `compose.yml` Docker runtime configuration file needed to be able to successfully "spin up" a Docker container containing an instance of the MAIN Backdrop Docker Official Image.
+
+#### Docker `compose.yml` Runtime Configuration File for ALTERNATE Image
+A `fpm-compose.yml` Docker runtime configuration file needed to be able to successfully "spin up" a Docker container containing an instance of the ALTERNATE Backdrop Docker Official Image.
+**TODO:**
 
 ### Assets on Located on DockerHub
 
@@ -118,9 +122,10 @@ Once this topic is marked as "resolved" the image(s) will be available.
 Inform external stakeholders that a new set of Backdrop Docker Official Images are in production
 
 ##### www.backdrop.org Home Page
-TODO:
+**TODO:**
+
 ##### Press Release
-TODO:
+**TODO:**
 
 ### 2. Assembly
 
