@@ -243,7 +243,8 @@ Once the pull request is submitted, it will run through automated code testing. 
 
 
 ### 4. Post Generation
-TODO:
+
+[This area needs work AND validation]
 
 ### 5. Testing
 
