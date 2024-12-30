@@ -19,9 +19,9 @@ The Backdrop Docker Official Image(s) are produced in collaboration with [Docker
 
 2. The **Backdrop CMS Docker Image Project Team** then assembles the source files needed by Docker Hub in the [Backdrop Docker GitHub Repository](https://github.com/backdrop-ops/backdrop-docker) area.
 
-3. The **Backdrop CMS Docker Image Project Team** then issues a notification to the **Docker Hub Team** informing them of the need for new Backdrop Docker Official Image(s).
+3. The **Backdrop CMS Docker Image Project Team** then issues a notification to the **Docker Hub Team** informing them of the need to generate new Backdrop Docker Official Image(s).
 
-4. The **Docker Hub Team** then uses the assets that have been prepared in the [Backdrop Docker GitHub Repository](https://github.com/backdrop-ops/backdrop-docker) area to produce:
+4. The **Docker Hub Team** then uses the assets that have been prepared in the [Backdrop Docker GitHub Repository](https://github.com/backdrop-ops/backdrop-docker) area to generate:
 
   (A) New Backdrop Docker Official Image(s);
   
