@@ -197,11 +197,6 @@ ORIGINAL END =============================================
 
 ### 3. Generation
 
-
-[this entire section needs to be re-written]
-
-ORIGINAL BEGIN =============================================
-
 Docker Library Repository Notification
 
 3. Create a pull request at the [Docker library Repository](https://github.com/docker-library/official-images/blob/master/library/backdrop). 
@@ -210,14 +205,6 @@ The people at **Docker Hub** people will use the information located at [Backdro
 
 installers need to specify when launching Docker When the pull request is processed, the 
 - When the Docker Library pull request is merged, the image is created from the details at Backdrop Docker, and posted at Docker Hub.
-
-- After the new image is posted, we test the newly created image to confirm it is working as intended.  
-
-1. Update the [Backdrop Docker repository](https://github.com/backdrop-ops/backdrop-docker)
-2. Create a PR to update the [Docker repository](https://github.com/docker-library/official-images/blob/master/library/backdrop)
-
-1. Backdrop CMS images are hosted at [Docker Hub](https://hub.docker.com/_/backdrop)
-
 
 Tell the Docker official images to build against the latest source
 
@@ -245,8 +232,16 @@ In order to help the Docker Library maintainers review and merge the PR, make su
 * a link to the latest commit in https://github.com/backdrop-ops/backdrop-docker/commits/master
 
 Once the pull request is submitted, it will run through automated code testing.  If the code passes automated review, the pull request will be reviewed by the code owners.  Any issues with the pull request will need to be resolved.  When the pull request is approved, you will get notification, and the new image will be become available.  
+- After the new image is posted, we test the newly created image to confirm it is working as intended.  
+1. Update the [Backdrop Docker repository](https://github.com/backdrop-ops/backdrop-docker)
+2. Create a PR to update the [Docker repository](https://github.com/docker-library/official-images/blob/master/library/backdrop)
 
-ORIGINAL END =============================================
+1. Backdrop CMS images are hosted at [Docker Hub](https://hub.docker.com/_/backdrop)
+
+
+
+### 4. Post Generation
+TODO:
 
 ### 5. Testing
 
@@ -256,9 +251,10 @@ The following example uses a Linux host to test the image(s)
 ```
 mkdir backdrop-apache-test
 cd backdrop-apache-test
+vi compose.yml
 ```
 
-In `backdrop-apache-test`, create a `compose.yml` file containing the following:
+Ensure that `compose.yml` contains the following:
 
 ```
 services:
@@ -280,15 +276,13 @@ services:
       MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
 ```
 
-Once everything is ready, test the image using Docker via the following command:
+Next, test the latst Backdrop CMS DockerHub image using the following command:
 
 ```
 docker compose up
 ```
 
-There will be a LOT of messages.
-
-Monitor the startup messages for any errors.  Usually, after a while (1 or two minutes) the pace of messages will slow down.  At that point, a test connection can be attempted.
+The screen will fill up with a LOT of messages.  Monitor them for any errors.  Usually, after a while (1 or two minutes) the pace of messages will slow down.  At that point, a test connection to the Backdrop CMS instance in the Docker container can be attempted.
 
 The Backdrop CMS instance should be available at:
 
